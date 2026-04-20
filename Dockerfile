@@ -2,8 +2,8 @@
 # check=error=true
 
 # This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
-# docker build -t zero_trust_backend .
-# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name zero_trust_backend zero_trust_backend
+# docker build -t jwt_api_base .
+# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name jwt_api_base jwt_api_base
 
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 

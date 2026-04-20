@@ -22,13 +22,13 @@ default: &default
 
 development:
   <<: *default
-  database: zero_trust_backend_development
+  database: jwt_api_base_development
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
   # When left blank, PostgreSQL will use the default role. This is
   # the same name as the operating system user running Rails.
-  #username: zero_trust_backend
+  #username: jwt_api_base
 
   # The password associated with the PostgreSQL role (username).
   #password:
@@ -56,7 +56,7 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: zero_trust_backend_test
+  database: jwt_api_base_test
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
@@ -87,18 +87,18 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: zero_trust_backend_production
-    username: zero_trust_backend
-    password: <%= ENV["ZERO_TRUST_BACKEND_DATABASE_PASSWORD"] %>
+    database: jwt_api_base_production
+    username: jwt_api_base
+    password: <%= ENV["JWT_API_BASE_DATABASE_PASSWORD"] %>
   cache:
     <<: *primary_production
-    database: zero_trust_backend_production_cache
+    database: jwt_api_base_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: zero_trust_backend_production_queue
+    database: jwt_api_base_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: zero_trust_backend_production_cable
+    database: jwt_api_base_production_cable
     migrations_paths: db/cable_migrate
